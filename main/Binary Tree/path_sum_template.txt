@@ -1,0 +1,37 @@
+class Solution {
+public:
+    int maxPathSum(TreeNode* root) {
+        int globalAnswer = INT_MIN; // or root->val
+        helper(root, globalAnswer);
+        return globalAnswer;
+    }
+
+private:
+    int helper(TreeNode* node, int& globalAnswer) {
+        // Base case
+        if (!node) return [appropriate value];
+        
+        // Recurse on children
+        int leftResult = helper(node->left, globalAnswer);
+        int rightResult = helper(node->right, globalAnswer);
+        
+        // Update global answer (consider all possibilities at this node)
+        globalAnswer = max(globalAnswer, [combination of node + children]);
+        
+        // Return what this subtree contributes upward
+        return [best single path through this node];
+    }
+};
+```
+
+### 5. **Draw It Out!**
+
+Always sketch a tree example:
+```
+       5
+      / \
+     4   8
+    /   / \
+   11  13  4
+  /  \      \
+ 7    2      1
