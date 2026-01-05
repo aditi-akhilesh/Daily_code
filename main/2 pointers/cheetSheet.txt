@@ -1,0 +1,24 @@
+How do i understand if I should be using sliding window?
+
+- check for these keywords:
+1. substring/sub array
+2. contiguous
+3. longest or shortest
+4. at most k constraint
+
+Template 1- for ATMOST k bad things
+expand r
+update state
+
+while invalid:
+    shrink l
+    fix state
+
+update answer
+
+Template 2- window size
+window size − good things ≤ k
+
+
+Template 3- fix one variable, optimize others
+find the solution of rone number/varianle, then iptimize the others. 
