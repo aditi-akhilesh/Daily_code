@@ -1,0 +1,8 @@
+1. when dealing with binarytree, if you encounter a problem like this:
+
+find the max/min + feasibility, then apply binary search on it.
+also remember this equation:
+value += (i + k - 1) / k
+
+i: value from array
+k: possible answer, usually the mid value calculated
