@@ -1,0 +1,70 @@
+While implementing trie, think of the following things before implementing it, so that the implementation is accurate.
+
+1. Use trie if the probelm requires any one of the following:
+prefix based matching
+autocomplete
+many strings share common prefixes
+fast lookup per character
+do i need to prune searches early when a prefix is is invalid
+
+
+2. what characters are allowed: 
+    - only lower case characters?
+        TrieNode* children[26];
+
+    - alphabet is large and unknown?
+        unordered_map<char, TrieNode*> children;
+
+
+3. Every trie node needs 2 things:
+    - links to next characters
+    - a way to say "word ends here"
+        -bool -> bool endOfWord;
+        -string -> string word;
+            stays empty until the word is inserted
+
+
+4. Root node represents empty prefix
+"" -> Root
+"a" -> root->children['a]
+
+5. Insert logic checklist
+    
+pseudocode:
+    cur = root
+    for char in word:
+        if child doesn’t exist:
+            create child
+        cur = child
+    mark cur as terminal
+
+6. search logic checklist
+    are you searching for an exact word, prefix or pattern?
+
+    Exact word
+        Traverse character by character
+        If path breaks → false
+        At end → check endOfWord
+
+    Prefix search
+        Same traversal
+        Do NOT check endOfWord at the end
+
+    Wildcard (.) search
+        If normal character → go to that child
+        If wildcard → try all children
+        Use recursion
+
+7. DFS + Trie
+    involves - grid, graph, multiple start points, pruning
+
+    Mental model:
+        DFS carries:
+            current trie node
+            current position in structure (grid / graph)
+        If trie has no child → stop DFS immediately
+    
+    This is the “aha” behind Word Search II.
+
+
+
