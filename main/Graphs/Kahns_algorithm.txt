@@ -1,0 +1,16 @@
+Used for graphs, takes away the nodes that have no dependency. Eventually reached a point where no node will have 
+a dependency. 
+
+steps:
+
+1. build a graph and calculate "indegree" for each courses
+    indegree = 
+2. Add all courses with indegree = 0 into a queue
+3. While q not empty
+    remove a node from the queue
+    mark it as finished
+    reduce the indegree of the dependant courses
+    if any dependant courses reached indegree = 0, add it to the queue
+
+4. if finished courses == total courses, return true
+    else return false
