@@ -1,0 +1,56 @@
+class DSU {
+public:
+    vector<int> parent;
+    vector<int> rank;
+
+    DSU(int n) { //fills the parent and rank vectors
+        parent.resize(n);
+        rank.resize(n, 1);
+
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+    }
+
+    int find(int node) {
+        int cur = node;
+        while(cur != parent[cur]) {
+            parent[cur] = parent[parent[cur]]; //a bit confusing
+            cur = parent[cur];
+        }
+        return cur;
+    }
+
+    bool unionSets(int u, int v) {
+        int pu = find(u);
+        int pv = find(v);
+
+        if (pu == pv) {
+            return false;
+        }
+
+        if (rank[pv] > rank[pu]) {
+            swap(pu, pv);
+        }
+
+        parent[pv] = pu;
+        rank[pu] += rank[pv];
+        return true;
+    }
+};
+
+class Solution {
+public:
+    int countComponents(int n, vector<vector<int>>& edges) {
+        DSU dsu(n);
+
+        int res = n;
+
+        for (auto& e: edges) {
+            if(dsu.unionSets(e[0], e[1])) {
+                res--;
+            }
+        }
+        return res;
+    }
+};
