@@ -1,0 +1,8 @@
+A tree is valid if:
+
+* no cycles are detected
+* the graph is fully connected, no floating nodes. 
+* exaclty n-1 edges
+
+
+for anu undirected graph, we need to track its parents, hence the adjacency list
