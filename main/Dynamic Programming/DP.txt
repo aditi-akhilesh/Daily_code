@@ -1,0 +1,10 @@
+1. Base cases are really important in dynamic programming.
+2. Think of the problem in small bits or pieces.
+3. Always think about what dp[i] mean/denote
+
+
+Memoization is top-down DP
+we will have a memory(eg; a vector), that would store the values of each var, and reuse it 
+instead of calculating again
+
+Iterative DP is bottom-up approach
