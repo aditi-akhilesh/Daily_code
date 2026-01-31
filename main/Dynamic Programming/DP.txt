@@ -8,3 +8,16 @@ we will have a memory(eg; a vector), that would store the values of each var, an
 instead of calculating again
 
 Iterative DP is bottom-up approach
+
+
+how do you understand that dynamic programming is needed?
+    -you have to decide at every index.
+    -what you do now, restricts or affects what you can do next
+    -you will ask the same question again and again from different paths
+
+Train yourself to think DP
+    What does my decision depend on?
+    what is the smallest info i need to move forward?
+    can i define a state as answer upto i?
+
+DP is about thinking the best result so far so that you dont have to rethink it again.
