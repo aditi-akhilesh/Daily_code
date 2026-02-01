@@ -1,0 +1,28 @@
+syntax:
+    [capture](parameters) {
+        function body
+    };
+
+example:
+    auto add = [](int a, int b) {
+        return a + b;
+    };
+
+why use lambda?
+    lambda is just a small unnamed function, defined inline, because
+        - its used only in one place
+        - it logically belongs near the code that uses it.
+
+how to call it:
+    call it like normal functions
+    eg; int sol = add(5, 3);
+
+capture values:
+    - capture by value [=]
+        copies the variable, mentioned in the lambda-function, into lambda
+        cannot modify the variable
+
+    - capture by reference [&]
+        lambda can see the real variable
+        lambda can modify it
+        if you want to use variables from outside the function, we use &, otherwise lambda wouldn't compile
