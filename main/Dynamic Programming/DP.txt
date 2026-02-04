@@ -21,3 +21,16 @@ Train yourself to think DP
     can i define a state as answer upto i?
 
 DP is about thinking the best result so far so that you dont have to rethink it again.
+
+** DP always needs a base case
+
+#coin change problem tips: If a problem has:
+    target value
+    minimize / maximize
+    choices that reduce the target
+    reuse of choices
+    greedy doesn’t always work
+Then:
+    define dp[target]
+    try “last choice” logic
+    → dynamic programming
