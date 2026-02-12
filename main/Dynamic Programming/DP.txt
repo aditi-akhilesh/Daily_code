@@ -14,6 +14,7 @@ how do you understand that dynamic programming is needed?
     -you have to decide at every index.
     -what you do now, restricts or affects what you can do next
     -you will ask the same question again and again from different paths
+    -we are asked for an optimal value like longest/smallest/count/min/max
 
 Train yourself to think DP
     What does my decision depend on?
